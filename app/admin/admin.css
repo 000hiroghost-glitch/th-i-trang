@@ -1,9 +1,17 @@
 .admin-shell {
+  --kcj-primary: #5d7b6f;
+  --kcj-secondary: #a4c3a2;
+  --kcj-secondary-soft: #b0d4bb;
+  --kcj-background: #eae7d6;
+  --kcj-highlight: #d7f9fa;
+  --kcj-text: #26332d;
+  --kcj-muted: #707a73;
+  --kcj-line: #d9ddcf;
   display: grid;
   min-height: 100vh;
   grid-template-columns: 240px minmax(0, 1fr);
-  background: #f7f6f3;
-  color: #1c1c1a;
+  background: var(--kcj-background);
+  color: var(--kcj-text);
   font-family: Arial, sans-serif;
 }
 
@@ -18,7 +26,7 @@
   gap: 22px;
   padding: 28px 20px;
   background: #fff;
-  border-right: 1px solid #e8e5df;
+  border-right: 1px solid var(--kcj-line);
 }
 
 .admin-brand {
@@ -30,7 +38,7 @@
 }
 
 .admin-brand span {
-  color: #a56c46;
+  color: var(--kcj-primary);
 }
 
 .admin-caption {
@@ -48,18 +56,18 @@
 .admin-sidebar nav a,
 .admin-account a {
   padding: 11px 12px;
-  color: #393833;
+  color: var(--kcj-text);
   text-decoration: none;
 }
 
 .admin-sidebar nav a:hover,
 .admin-sidebar nav a.is-active,
 .admin-account a:hover {
-  background: #f3f0eb;
+  background: var(--kcj-highlight);
 }
 
 .admin-sidebar nav a.is-active {
-  color: #8c5634;
+  color: var(--kcj-primary);
   font-weight: 700;
 }
 
@@ -74,7 +82,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 14px 36px;
-  border-bottom: 1px solid #e8e5df;
+  border-bottom: 1px solid var(--kcj-line);
   background: #fff;
 }
 
@@ -108,7 +116,7 @@
 
 .admin-account a {
   padding-left: 0;
-  color: #76614e;
+  color: var(--kcj-primary);
 }
 
 .admin-content {
@@ -130,7 +138,7 @@
 
 .admin-overview-card {
   padding: 22px;
-  border: 1px solid #e8e5df;
+  border: 1px solid var(--kcj-line);
   background: #fff;
   text-decoration: none;
   color: inherit;
@@ -167,7 +175,7 @@
   overflow-x: auto;
   padding: 18px;
   background: #fff;
-  border: 1px solid #e8e5df;
+  border: 1px solid var(--kcj-line);
 }
 
 .admin-table {
@@ -180,7 +188,7 @@
 .admin-table th,
 .admin-table td {
   padding: 13px 10px;
-  border-bottom: 1px solid #eceae5;
+  border-bottom: 1px solid var(--kcj-line);
   vertical-align: top;
 }
 
@@ -207,7 +215,7 @@
 .admin-receipt-link {
   display: block;
   margin-top: 9px;
-  color: #95623f;
+  color: var(--kcj-primary);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -223,7 +231,7 @@
 .admin-form select {
   min-height: 38px;
   padding: 8px 10px;
-  border: 1px solid #d9d5cd;
+  border: 1px solid var(--kcj-line);
   background: #fff;
   color: inherit;
   font: inherit;
@@ -232,8 +240,8 @@
 .admin-button {
   min-height: 38px;
   padding: 8px 14px;
-  border: 1px solid #1c1c1a;
-  background: #1c1c1a;
+  border: 1px solid var(--kcj-primary);
+  background: var(--kcj-primary);
   color: #fff;
   cursor: pointer;
   font: inherit;
@@ -244,9 +252,19 @@
   opacity: .65;
 }
 
+.admin-button:not(:disabled):not(.admin-button-danger):not(.admin-button-secondary):hover {
+  border-color: #496458;
+  background: #496458;
+}
+
 .admin-button-secondary {
   background: #fff;
-  color: #1c1c1a;
+  color: var(--kcj-primary);
+}
+
+.admin-button-secondary:not(:disabled):hover {
+  border-color: var(--kcj-primary);
+  background: var(--kcj-highlight);
 }
 
 .admin-button-danger {
@@ -264,7 +282,7 @@
 .admin-form label {
   display: grid;
   gap: 6px;
-  color: #5d5952;
+  color: var(--kcj-muted);
   font-size: 12px;
 }
 
@@ -283,8 +301,8 @@
   width: min(240px, 100%);
   max-height: 240px;
   object-fit: contain;
-  border: 1px solid #e8e5df;
-  background: #f7f6f3;
+  border: 1px solid var(--kcj-line);
+  background: var(--kcj-background);
 }
 
 .admin-checkbox {
@@ -309,7 +327,7 @@
   width: 100px;
   height: 68px;
   object-fit: cover;
-  background: #f7f6f3;
+  background: var(--kcj-background);
 }
 
 .admin-banner-table {
@@ -337,14 +355,14 @@
 
 .admin-variant-fieldset legend {
   margin-bottom: 10px;
-  color: #5d5952;
+  color: var(--kcj-muted);
   font-size: 12px;
 }
 
 .admin-variant-table-wrap {
   overflow-x: auto;
   margin-bottom: 12px;
-  border: 1px solid #eceae5;
+  border: 1px solid var(--kcj-line);
 }
 
 .admin-variant-table input,
@@ -439,7 +457,7 @@
 .admin-user-filters label {
   display: grid;
   gap: 6px;
-  color: #5d5952;
+  color: var(--kcj-muted);
   font-size: 12px;
 }
 

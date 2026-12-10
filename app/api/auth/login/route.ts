@@ -47,6 +47,7 @@ export async function POST(request: NextRequest) {
         email: user.email,
         name: user.fullName || user.email.split("@")[0],
         role: user.role,
+        avatar: user.avatar,
       },
     });
     response.cookies.set(SESSION_COOKIE, await createSessionToken(user), {

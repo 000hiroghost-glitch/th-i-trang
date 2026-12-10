@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/account?tab=admin", adminPath: "/admin", label: "Tổng quan" },
-  { href: "/account?tab=admin&section=products", adminPath: "/admin/products", label: "Quản lý sản phẩm" },
-  { href: "/account?tab=admin&section=banners", adminPath: "/admin/banners", label: "Banner & khuyến mãi" },
-  { href: "/account?tab=admin&section=orders", adminPath: "/admin/orders", label: "Quản lý đơn hàng" },
-  { href: "/account?tab=admin&section=users", adminPath: "/admin/users", label: "Quản lý người dùng" },
+  { href: "/tai-khoan/quan-tri", adminPath: "/admin", label: "Tổng quan" },
+  { href: "/tai-khoan/quan-tri?section=products", adminPath: "/admin/products", label: "Quản lý sản phẩm" },
+  { href: "/tai-khoan/quan-tri?section=banners", adminPath: "/admin/banners", label: "Banner & khuyến mãi" },
+  { href: "/tai-khoan/quan-tri?section=orders", adminPath: "/admin/orders", label: "Quản lý đơn hàng" },
+  { href: "/tai-khoan/quan-tri?section=users", adminPath: "/admin/users", label: "Quản lý người dùng" },
 ];
 
 export default function AdminNavigation() {

@@ -12,7 +12,7 @@ export async function middleware(request: NextRequest) {
   const section = adminPath === "products" || adminPath === "banners" || adminPath === "orders" || adminPath === "users"
     ? adminPath
     : null;
-  const accountUrl = new URL("/account?tab=admin", request.url);
+  const accountUrl = new URL("/tai-khoan/quan-tri", request.url);
   if (section) accountUrl.searchParams.set("section", section);
   return NextResponse.redirect(accountUrl);
 }

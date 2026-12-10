@@ -1,9 +1,14 @@
 .account-page {
-  --account-bg: #f7f5f1;
+  --kcj-primary: #5d7b6f;
+  --kcj-secondary: #a4c3a2;
+  --kcj-secondary-soft: #b0d4bb;
+  --kcj-background: #eae7d6;
+  --kcj-highlight: #d7f9fa;
+  --account-bg: var(--kcj-background);
   --account-card: #fff;
-  --account-text: #24221f;
-  --account-muted: #77716a;
-  --account-border: #e7e2da;
+  --account-text: #26332d;
+  --account-muted: #707a73;
+  --account-border: #d9ddcf;
   min-height: 100vh;
   background: var(--account-bg);
   color: var(--account-text);
@@ -46,7 +51,7 @@
 }
 
 .account-brand span {
-  color: #a56c46;
+  color: var(--kcj-primary);
   font-size: 13px;
   letter-spacing: .16em;
 }
@@ -57,7 +62,7 @@
   padding: 8px 0;
   border: 0;
   background: none;
-  color: #95623f;
+  color: var(--kcj-primary);
   cursor: pointer;
   font: inherit;
 }
@@ -68,6 +73,15 @@
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 40px;
   margin: 46px auto;
+}
+
+.account-orders-layout {
+  display: block;
+  width: min(1180px, calc(100% - 40px));
+}
+
+.account-orders-layout .account-card {
+  min-height: 280px;
 }
 
 .account-sidebar {
@@ -81,13 +95,13 @@
 }
 
 .account-sidebar h1 em {
-  color: #a56c46;
+  color: var(--kcj-primary);
   font-weight: 400;
 }
 
 .account-eyebrow {
   margin: 0 0 8px;
-  color: #a56c46;
+  color: var(--kcj-primary);
   font-size: 10px;
   letter-spacing: .15em;
 }
@@ -110,7 +124,7 @@
 .account-sidebar nav button.is-active {
   background: var(--account-card);
   color: var(--account-text);
-  box-shadow: inset 3px 0 #a56c46;
+  box-shadow: inset 3px 0 var(--kcj-primary);
 }
 
 .account-content {
@@ -173,11 +187,17 @@
   justify-self: start;
   min-height: 42px;
   padding: 10px 20px;
-  border: 1px solid #282622;
-  background: #282622;
+  border: 1px solid var(--kcj-primary);
+  background: var(--kcj-primary);
   color: white;
   cursor: pointer;
   font: inherit;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.account-primary:not(:disabled):hover {
+  transform: translateY(-1px);
+  background: #496458;
 }
 
 .account-primary:disabled {
@@ -277,7 +297,7 @@
 
 .account-default {
   margin-left: 10px;
-  color: #a56c46;
+  color: var(--kcj-primary);
   font-size: 11px;
 }
 
@@ -292,7 +312,7 @@
 .account-setting-toggle input {
   width: 18px;
   height: 18px;
-  accent-color: #986342;
+  accent-color: var(--kcj-primary);
 }
 
 .account-form-actions {
@@ -415,8 +435,8 @@
 
 .account-order-tracking li.is-complete span,
 .account-order-tracking li.is-current span {
-  border-color: #986342;
-  background: #986342;
+  border-color: var(--kcj-primary);
+  background: var(--kcj-primary);
   color: #fff;
 }
 
@@ -454,8 +474,8 @@
 }
 
 .account-receipt-link:hover {
-  border-color: #986342;
-  color: #986342;
+  border-color: var(--kcj-primary);
+  color: var(--kcj-primary);
 }
 
 .account-setting-row {
@@ -490,7 +510,7 @@
 }
 
 .account-hint a {
-  color: #a56c46;
+  color: var(--kcj-primary);
 }
 
 .account-admin-card {
@@ -538,7 +558,7 @@
 }
 
 .account-admin-tabs button.is-active {
-  border-bottom-color: #a56c46;
+  border-bottom-color: var(--kcj-primary);
   color: var(--account-text);
 }
 

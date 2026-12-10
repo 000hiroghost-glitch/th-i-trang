@@ -42,7 +42,7 @@ export default async function OrderReceiptPage({
   return (
     <main className="receipt-page">
       <div className="receipt-actions">
-        <Link href={user.role === "ADMIN" ? "/account?tab=admin&section=orders" : "/account#orders"}>Quay lại đơn hàng</Link>
+        <Link href={user.role === "ADMIN" ? "/tai-khoan/quan-tri?section=orders" : "/don-hang"}>Quay lại đơn hàng</Link>
         <PrintReceiptButton />
       </div>
       <article className="receipt-document">

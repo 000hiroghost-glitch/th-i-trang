@@ -7,12 +7,13 @@
       name="description"
       content="Khám phá những thiết kế thời trang hiện đại, dễ ứng dụng mỗi ngày tại KCJ."
     />
-    <meta name="theme-color" content="#f8f7f4" />
+    <meta name="theme-color" content="#EAE7D6" />
     <title>KCJ — Mặc điều bạn yêu</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("kcj-theme")==="dark")}catch(error){console.error("Không thể tải giao diện đã lưu:",error)}</script>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
+    <script src="navigation.js" defer></script>
   </head>
   <body>
     <div class="announcement-bar">
@@ -23,7 +24,66 @@
 
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
-
+      <div class="header-actions">
+        <div class="account-menu-container">
+          <button
+            class="account-trigger"
+            id="account-trigger"
+            type="button"
+            aria-label="Mở đăng nhập hoặc đăng ký"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="account-menu"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5"></circle>
+              <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path>
+            </svg>
+            <img class="account-avatar-image" alt="" hidden />
+            <span class="account-label" id="account-label">Tài khoản</span>
+          </button>
+          <nav class="account-dropdown" id="account-menu" aria-label="Cài đặt tài khoản" inert>
+            <a href="/tai-khoan/ho-so">Hồ sơ cá nhân</a>
+            <a href="/tai-khoan/dia-chi">Địa chỉ giao hàng</a>
+            <a href="/tai-khoan/bao-mat">Mật khẩu &amp; bảo mật</a>
+            <a href="/tai-khoan/cai-dat">Cài đặt tài khoản</a>
+            <a href="/don-hang">Đơn hàng của tôi</a>
+            <a href="/tai-khoan/quan-tri" id="account-admin-link" hidden>Quản trị hệ thống</a>
+            <button type="button" class="account-dropdown-signout" id="account-signout" hidden>Đăng xuất</button>
+          </nav>
+        </div>
+        <div class="cart-menu-container">
+          <a
+            class="cart-trigger"
+            id="cart-trigger"
+            href="/cart.html"
+            aria-label="Mở trang giỏ hàng"
+            aria-controls="mini-cart-preview"
+            aria-expanded="false"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"></path>
+              <circle cx="10" cy="20" r="1"></circle>
+              <circle cx="18" cy="20" r="1"></circle>
+            </svg>
+            <span class="cart-label">Giỏ hàng</span>
+            <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+          </a>
+          <div class="mini-cart-preview" id="mini-cart-preview" aria-label="Xem nhanh giỏ hàng" inert>
+            <p class="mini-cart-heading">Giỏ hàng của bạn</p>
+            <div class="mini-cart-items" id="mini-cart-items"></div>
+            <a class="mini-cart-view" href="/cart.html">Xem giỏ hàng đầy đủ</a>
+          </div>
+        </div>
+      </div>
+    </header>
+    <nav class="primary-nav" aria-label="Điều hướng chính">
+      <a href="index.html" aria-current="page">Trang chủ</a>
+      <a href="shop.html">Cửa hàng</a>
+      <a href="about.html">Giới thiệu & Chính sách</a>
+      <a href="contact.html">Liên hệ</a>
+    </nav>
+    <div class="site-search-row">
       <form class="search-form" id="home-search-form" role="search">
         <label class="sr-only" for="product-search">Tìm kiếm sản phẩm</label>
         <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -38,48 +98,7 @@
           autocomplete="off"
         />
       </form>
-
-      <div class="header-actions">
-        <button
-          class="account-trigger"
-          id="account-trigger"
-          type="button"
-          aria-label="Mở đăng nhập hoặc đăng ký"
-          aria-controls="auth-modal"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <circle cx="12" cy="8" r="3.5"></circle>
-            <path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path>
-          </svg>
-          <span class="account-label">Tài khoản</span>
-        </button>
-        <a class="header-orders-link" href="/account#orders">Đơn hàng của tôi</a>
-        <button
-          class="cart-trigger"
-          id="cart-trigger"
-          type="button"
-          aria-label="Mở giỏ hàng"
-          aria-controls="cart-panel"
-          aria-expanded="false"
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"></path>
-            <circle cx="10" cy="20" r="1"></circle>
-            <circle cx="18" cy="20" r="1"></circle>
-          </svg>
-          <span class="cart-label">Giỏ hàng</span>
-          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
-        </button>
-      </div>
-    </header>
-    <nav class="primary-nav" aria-label="Điều hướng chính">
-      <a href="index.html" aria-current="page">Trang chủ</a>
-      <a href="shop.html">Cửa hàng</a>
-      <a href="about.html">Giới thiệu & Chính sách</a>
-      <a href="contact.html">Liên hệ</a>
-      <a href="/account#orders">Đơn hàng của tôi</a>
-      <a href="/account?tab=admin" id="admin-nav-link" hidden>Quản trị</a>
-    </nav>
+    </div>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
@@ -117,14 +136,22 @@
             <p class="eyebrow">CHỌN MÓN BẠN THÍCH</p>
             <h2 id="products-title">Được yêu thích</h2>
           </div>
-          <span class="product-total" id="product-total">Đang tải sản phẩm...</span>
+          <div class="collection-controls">
+            <span class="product-total" id="product-total">Đang tải sản phẩm...</span>
+            <div class="carousel-controls" role="group" aria-label="Điều khiển sản phẩm">
+              <button class="carousel-button" type="button" data-carousel-direction="-1" aria-label="Xem sản phẩm trước" aria-controls="product-grid">←</button>
+              <button class="carousel-button" type="button" data-carousel-direction="1" aria-label="Xem sản phẩm tiếp theo" aria-controls="product-grid">→</button>
+            </div>
+          </div>
         </div>
 
         <nav class="category-filters" id="category-filters" aria-label="Lọc sản phẩm theo danh mục">
           <button class="category-filter is-active" type="button" data-category="all" aria-pressed="true">Tất cả</button>
         </nav>
 
-        <div class="product-grid" id="product-grid" aria-busy="true"></div>
+        <div class="product-carousel">
+          <div class="product-grid" id="product-grid" role="region" aria-roledescription="băng chuyền" aria-label="Sản phẩm được yêu thích" aria-busy="true" tabindex="0"></div>
+        </div>
         <p class="empty-search" id="empty-search" hidden>
           Chưa tìm thấy sản phẩm phù hợp. Bạn thử tìm với từ khóa khác nhé.
         </p>
@@ -168,8 +195,7 @@
           <h2>Theo dõi KCJ</h2>
           <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a>
           <a href="https://www.facebook.com/profile.php?id=61578550865354" target="_blank" rel="noreferrer">Facebook ↗</a>
-          <a href="/account">Tài khoản của tôi</a>
-          <a href="/account#orders">Đơn hàng của tôi</a>
+          <a href="/tai-khoan/ho-so">Tài khoản của tôi</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -311,7 +337,7 @@
           </div>
           <p id="no-saved-address-note" class="checkout-address-note" hidden>
             Bạn cần đăng nhập và lưu ít nhất một địa chỉ giao hàng trước khi đặt hàng.
-            <a href="/account#addresses">Quản lý địa chỉ cá nhân</a>
+            <a href="/tai-khoan/dia-chi">Quản lý địa chỉ cá nhân</a>
           </p>
         </section>
 
@@ -454,7 +480,6 @@
         <p class="auth-description" id="auth-description">
           Đăng nhập hoặc tạo tài khoản để tiếp tục hành trình cùng KCJ.
         </p>
-        <a class="auth-orders-link" href="/account#orders">Đơn hàng của tôi / Tra cứu mã đơn</a>
 
         <div class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký">
           <button

@@ -1,6 +1,7 @@
 "use strict";
 
 const productGrid = document.querySelector("#product-grid");
+const carouselControls = document.querySelector(".carousel-controls");
 const productSearch = document.querySelector("#product-search");
 const productTotal = document.querySelector("#product-total");
 const emptySearch = document.querySelector("#empty-search");
@@ -25,6 +26,7 @@ const cartPanelCount = document.querySelector("#cart-panel-count");
 const cartItems = document.querySelector("#cart-items");
 const cartSubtotal = document.querySelector("#cart-subtotal");
 const checkoutButton = document.querySelector("#checkout-button");
+const miniCartItems = document.querySelector("#mini-cart-items");
 const detailPanel = document.querySelector("#detail-panel");
 const detailBackdrop = document.querySelector("#detail-backdrop");
 const detailClose = document.querySelector("#detail-close");
@@ -141,10 +143,31 @@ const refreshHomeAccount = user => {
     return;
   }
   label.textContent = user?.name ? user.name.split(" ")[0] : "Tài khoản";
+  const accountMenu = document.querySelector("#account-menu");
+  const accountAvatar = accountTrigger.querySelector(".account-avatar-image");
+  const accountIcon = accountTrigger.querySelector("svg");
+  accountAvatar.hidden = !user?.avatar;
+  if (user?.avatar) accountAvatar.src = user.avatar;
+  else accountAvatar.removeAttribute("src");
+  if (user?.avatar) accountIcon.setAttribute("hidden", "");
+  else accountIcon.removeAttribute("hidden");
+  accountMenu.inert = true;
+  accountMenu.classList.remove("is-open");
+  accountMenu.querySelector("#account-admin-link").hidden = user?.role !== "ADMIN";
+  accountMenu.querySelector("#account-signout").hidden = !user;
   accountTrigger.setAttribute(
     "aria-label",
     user?.name ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký"
   );
+  accountTrigger.setAttribute("aria-expanded", "false");
+};
+
+const setHomeAccountMenuOpen = open => {
+  const isOpen = open && Boolean(authenticatedUser);
+  const accountMenu = document.querySelector("#account-menu");
+  accountMenu.classList.toggle("is-open", isOpen);
+  accountMenu.inert = !isOpen;
+  accountTrigger.setAttribute("aria-expanded", String(isOpen));
 };
 
 const formatPrice = price => `${currency.format(price)}₫`;
@@ -372,6 +395,16 @@ const setupProductCards = () => {
   applyFilters();
 };
 
+const updateCarouselControls = () => {
+  const canScroll = productGrid.scrollWidth > productGrid.clientWidth + 1;
+  carouselControls.querySelectorAll(".carousel-button").forEach(button => {
+    const direction = Number(button.dataset.carouselDirection);
+    button.disabled = !canScroll ||
+      (direction < 0 && productGrid.scrollLeft <= 1) ||
+      (direction > 0 && productGrid.scrollLeft + productGrid.clientWidth >= productGrid.scrollWidth - 1);
+  });
+};
+
 const updateCategoryFilters = () => {
   const categories = new Map();
   productCatalog.forEach(product => {
@@ -544,6 +577,8 @@ const applyFilters = () => {
 
   productTotal.textContent = `${String(visibleCount).padStart(2, "0")} sản phẩm`;
   emptySearch.hidden = visibleCount !== 0;
+  productGrid.scrollTo({ left: 0 });
+  requestAnimationFrame(updateCarouselControls);
 };
 
 const setModalScrollLock = () => {
@@ -770,6 +805,29 @@ const updateCart = () => {
   cartPanelCount.textContent = `(${itemCount})`;
   cartSubtotal.textContent = formatPrice(subtotal);
   checkoutButton.disabled = itemCount === 0;
+  const recentEntries = entries.slice(-3).reverse();
+  if (!recentEntries.length) {
+    miniCartItems.innerHTML = '<p class="mini-cart-empty">Giỏ hàng đang trống.</p>';
+  } else {
+    miniCartItems.replaceChildren(
+      ...recentEntries.map(item => {
+        const row = document.createElement("article");
+        row.className = "mini-cart-item";
+        const image = document.createElement("img");
+        image.src = item.image || "";
+        image.alt = "";
+        image.loading = "lazy";
+        const details = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = item.name;
+        const description = document.createElement("span");
+        description.textContent = `${item.quantity} × ${formatPrice(item.price)} · ${[item.size, item.color].filter(Boolean).join(" · ")}`;
+        details.append(name, description);
+        row.append(image, details);
+        return row;
+      })
+    );
+  }
 
   if (entries.length === 0) {
     cartItems.innerHTML =
@@ -1222,6 +1280,21 @@ productGrid.addEventListener("click", event => {
   }
 });
 
+carouselControls.addEventListener("click", event => {
+  const button = event.target.closest(".carousel-button");
+  if (!button || button.disabled) return;
+  const firstCard = productGrid.querySelector(".product-card:not([hidden])");
+  if (!firstCard) return;
+  const gap = Number.parseFloat(getComputedStyle(productGrid).columnGap) || 0;
+  const direction = Number(button.dataset.carouselDirection);
+  productGrid.scrollBy({
+    left: direction * (firstCard.getBoundingClientRect().width + gap),
+    behavior: "smooth",
+  });
+});
+productGrid.addEventListener("scroll", updateCarouselControls, { passive: true });
+window.addEventListener("resize", updateCarouselControls);
+
 productSearch.addEventListener("input", applyFilters);
 
 categoryFilters.addEventListener("click", event => {
@@ -1294,7 +1367,27 @@ detailCheckoutButton.addEventListener("click", () => {
   window.setTimeout(openCheckout, 20);
 });
 
-cartTrigger.addEventListener("click", openCart);
+const miniCartPreview = document.querySelector("#mini-cart-preview");
+const setHomeCartMenuOpen = open => {
+  miniCartPreview.classList.toggle("is-open", open);
+  miniCartPreview.inert = !open;
+  cartTrigger.setAttribute("aria-expanded", String(open));
+};
+cartTrigger.parentElement.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") setHomeCartMenuOpen(true);
+});
+cartTrigger.parentElement.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse" && !miniCartPreview.contains(document.activeElement)) {
+    setHomeCartMenuOpen(false);
+  }
+});
+cartTrigger.parentElement.addEventListener("focusin", () => setHomeCartMenuOpen(true));
+cartTrigger.parentElement.addEventListener("focusout", event => {
+  if (!cartTrigger.parentElement.contains(event.relatedTarget)) setHomeCartMenuOpen(false);
+});
+document.addEventListener("click", event => {
+  if (!cartTrigger.parentElement.contains(event.target)) setHomeCartMenuOpen(false);
+});
 cartClose.addEventListener("click", closeCart);
 cartBackdrop.addEventListener("click", () => closeCart());
 detailClose.addEventListener("click", () => closeDetail());
@@ -1324,7 +1417,13 @@ document.addEventListener("keydown", event => {
     return;
   }
 
-  if (orderPanel.classList.contains("is-open")) {
+  if (accountTrigger.getAttribute("aria-expanded") === "true") {
+    setHomeAccountMenuOpen(false);
+    accountTrigger.focus();
+  } else if (cartTrigger.getAttribute("aria-expanded") === "true") {
+    setHomeCartMenuOpen(false);
+    cartTrigger.focus();
+  } else if (orderPanel.classList.contains("is-open")) {
     closeOrderSummary();
   } else if (checkoutPanel.classList.contains("is-open")) {
     closeCheckout();
@@ -1349,11 +1448,47 @@ orderClose.addEventListener("click", closeOrderSummary);
 orderContinueButton.addEventListener("click", closeOrderSummary);
 orderBackdrop.addEventListener("click", closeOrderSummary);
 accountTrigger.addEventListener("click", () => {
-  if (authenticatedUser) {
-    window.location.href = "/account";
+  if (!authenticatedUser) {
+    openAuthModal("login");
     return;
   }
-  openAuthModal("login");
+  setHomeAccountMenuOpen(accountTrigger.getAttribute("aria-expanded") !== "true");
+});
+accountTrigger.parentElement.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse") setHomeAccountMenuOpen(true);
+});
+accountTrigger.parentElement.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse" && !document.querySelector("#account-menu").contains(document.activeElement)) {
+    setHomeAccountMenuOpen(false);
+  }
+});
+accountTrigger.parentElement.addEventListener("focusin", () => setHomeAccountMenuOpen(true));
+accountTrigger.parentElement.addEventListener("focusout", event => {
+  if (!accountTrigger.parentElement.contains(event.relatedTarget)) setHomeAccountMenuOpen(false);
+});
+document.querySelector("#account-menu").addEventListener("click", event => {
+  const signOut = event.target.closest("#account-signout");
+  if (!signOut) {
+    if (event.target.closest("a")) setHomeAccountMenuOpen(false);
+    return;
+  }
+  signOut.disabled = true;
+  fetch("/api/auth/logout", { method: "POST" })
+    .then(response => {
+      if (!response.ok) throw new Error("Server không thể kết thúc phiên.");
+      authenticatedUser = null;
+      refreshHomeAccount(null);
+    })
+    .catch(error => {
+      console.error("Không thể đăng xuất:", error);
+      announce("Không thể kết thúc phiên tài khoản.");
+    })
+    .finally(() => {
+      signOut.disabled = false;
+    });
+});
+document.addEventListener("click", event => {
+    if (!accountTrigger.parentElement.contains(event.target)) setHomeAccountMenuOpen(false);
 });
 authClose.addEventListener("click", closeAuthModal);
 authModal.addEventListener("click", event => {
@@ -1425,7 +1560,7 @@ authLoginForm.addEventListener("submit", async event => {
     refreshHomeAccount(result.user);
     loginMessage.textContent = "Đăng nhập thành công.";
     if (result.user.role === "ADMIN") {
-      window.location.assign("/account?tab=admin");
+      window.location.assign("/tai-khoan/quan-tri");
     } else {
       window.setTimeout(closeAuthModal, 650);
     }
@@ -1488,7 +1623,7 @@ authRegisterForm.addEventListener("submit", async event => {
     authenticatedUser = result.user;
     refreshHomeAccount(result.user);
     registerMessage.textContent = "Tạo tài khoản thành công.";
-    window.setTimeout(() => window.location.assign("/account"), 650);
+    window.setTimeout(() => window.location.assign("/tai-khoan/ho-so"), 650);
   } catch (error) {
     registerMessage.textContent = error instanceof Error ? error.message : "Không thể tạo tài khoản.";
   } finally {
@@ -1614,7 +1749,7 @@ document.querySelector("#home-search-form").addEventListener("submit", event => 
   window.location.href = `shop.html${query ? `?q=${encodeURIComponent(query)}` : ""}`;
 });
 
-fetch("/api/auth/session")
+const refreshHomeSession = () => fetch("/api/auth/session", { cache: "no-store" })
   .then(response => {
     if (!response.ok) throw new Error(`Session request failed with status ${response.status}`);
     return response.json();
@@ -1622,11 +1757,17 @@ fetch("/api/auth/session")
   .then(result => {
     authenticatedUser = result.user;
     refreshHomeAccount(result.user);
-    document.querySelector("#admin-nav-link").hidden = result.user?.role !== "ADMIN";
-  })
-  .catch(error => {
+  });
+
+refreshHomeSession().catch(error => {
     console.error("Không thể xác minh phiên tài khoản:", error);
     authenticatedUser = null;
     refreshHomeAccount(null);
-    document.querySelector("#admin-nav-link").hidden = true;
   });
+
+window.addEventListener("storage", event => {
+  if (event.key !== "kcj-account-profile-updated") return;
+  refreshHomeSession().catch(error => {
+    console.error("Không thể đồng bộ ảnh đại diện tài khoản:", error);
+  });
+});

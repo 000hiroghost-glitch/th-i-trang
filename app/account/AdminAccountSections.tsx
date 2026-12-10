@@ -41,7 +41,8 @@ export default function AdminAccountSections({
   function selectSection(next: Section) {
     setSection(next);
     const url = new URL(window.location.href);
-    url.searchParams.set("tab", "admin");
+    url.pathname = "/tai-khoan/quan-tri";
+    url.searchParams.delete("tab");
     if (next === "overview") url.searchParams.delete("section");
     else url.searchParams.set("section", next);
     window.history.replaceState(null, "", url);

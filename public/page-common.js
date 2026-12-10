@@ -49,21 +49,34 @@
   document.querySelector("#site-header").innerHTML = `
     <div class="site-header">
       <a class="brand" href="index.html" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
-      <form class="search-form" id="site-search-form" role="search">
-        <label class="sr-only" for="site-search">Tìm kiếm sản phẩm</label>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
-        <input id="site-search" name="q" type="search" placeholder="Tìm chiếc áo bạn yêu..." autocomplete="off" />
-      </form>
       <div class="header-actions">
-        <button class="account-trigger" id="account-trigger" type="button" aria-label="Mở đăng nhập hoặc đăng ký">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>
-          <span class="account-label" id="account-label">Tài khoản</span>
-        </button>
-        <a class="header-orders-link" href="/account#orders">Đơn hàng của tôi</a>
-        <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Mở giỏ hàng" aria-controls="cart-panel" aria-expanded="false">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
-          <span class="cart-label">Giỏ hàng</span><span class="cart-count" id="cart-count" aria-live="polite">0</span>
-        </button>
+        <div class="account-menu-container">
+          <button class="account-trigger" id="account-trigger" type="button" aria-label="Mở đăng nhập hoặc đăng ký" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>
+            <img class="account-avatar-image" alt="" hidden />
+            <span class="account-label" id="account-label">Tài khoản</span>
+          </button>
+          <nav class="account-dropdown" id="account-menu" aria-label="Cài đặt tài khoản" inert>
+            <a href="/tai-khoan/ho-so">Hồ sơ cá nhân</a>
+            <a href="/tai-khoan/dia-chi">Địa chỉ giao hàng</a>
+            <a href="/tai-khoan/bao-mat">Mật khẩu &amp; bảo mật</a>
+            <a href="/tai-khoan/cai-dat">Cài đặt tài khoản</a>
+            <a href="/don-hang">Đơn hàng của tôi</a>
+            <a href="/tai-khoan/quan-tri" id="account-admin-link" hidden>Quản trị hệ thống</a>
+            <button type="button" class="account-dropdown-signout" id="account-signout" hidden>Đăng xuất</button>
+          </nav>
+        </div>
+        <div class="cart-menu-container">
+          <a class="cart-trigger" id="cart-trigger" href="/cart.html" aria-label="Mở trang giỏ hàng" aria-controls="mini-cart-preview" aria-expanded="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+            <span class="cart-label">Giỏ hàng</span><span class="cart-count" id="cart-count" aria-live="polite">0</span>
+          </a>
+          <div class="mini-cart-preview" id="mini-cart-preview" aria-label="Xem nhanh giỏ hàng" inert>
+            <p class="mini-cart-heading">Giỏ hàng của bạn</p>
+            <div class="mini-cart-items" id="mini-cart-items"></div>
+            <a class="mini-cart-view" href="/cart.html">Xem giỏ hàng đầy đủ</a>
+          </div>
+        </div>
       </div>
     </div>
     <nav class="primary-nav" aria-label="Điều hướng chính">
@@ -71,9 +84,14 @@
       <a href="shop.html" data-nav-page="shop">Cửa hàng</a>
       <a href="about.html" data-nav-page="about">Giới thiệu & Chính sách</a>
       <a href="contact.html" data-nav-page="contact">Liên hệ</a>
-      <a href="/account#orders" data-nav-page="orders">Đơn hàng của tôi</a>
-      <a href="/account?tab=admin" id="admin-nav-link" hidden>Quản trị</a>
-    </nav>`;
+    </nav>
+    <div class="site-search-row">
+      <form class="search-form" id="site-search-form" role="search">
+        <label class="sr-only" for="site-search">Tìm kiếm sản phẩm</label>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+        <input id="site-search" name="q" type="search" placeholder="Tìm chiếc áo bạn yêu..." autocomplete="off" />
+      </form>
+    </div>`;
   const activeLink = document.querySelector(`[data-nav-page="${pageName}"]`);
   if (activeLink) {
     activeLink.setAttribute("aria-current", "page");
@@ -85,7 +103,7 @@
         <div class="footer-brand"><a class="brand brand-footer" href="index.html">KCJ<span>.</span></a><p>Mặc điều bạn yêu.<br />Minimalist Streetwear, dành cho nhịp sống của bạn.</p></div>
         <div class="footer-column"><h2>Liên hệ</h2><a href="mailto:000hiroghost@gmail.com">000hiroghost@gmail.com</a><a href="tel:+84929332399">0929 332 399</a></div>
         <div class="footer-column"><h2>Ghé thăm</h2><a href="contact.html">135 Nguyễn Huệ, Quận 1</a><span>TP. Hồ Chí Minh, Việt Nam</span><span>Thứ 2 – Thứ 7, 9:00 – 18:00</span></div>
-        <div class="footer-column"><h2>Khám phá</h2><a href="index.html">Trang chủ</a><a href="shop.html">Cửa hàng</a><a href="about.html">Giới thiệu & Chính sách</a><a href="contact.html">Liên hệ</a><a href="/account">Tài khoản của tôi</a><a href="/account#orders">Đơn hàng của tôi</a></div>
+        <div class="footer-column"><h2>Khám phá</h2><a href="index.html">Trang chủ</a><a href="shop.html">Cửa hàng</a><a href="about.html">Giới thiệu & Chính sách</a><a href="contact.html">Liên hệ</a><a href="/tai-khoan/ho-so">Tài khoản của tôi</a></div>
         <div class="footer-column"><h2>Theo dõi KCJ</h2><a href="https://www.facebook.com/profile.php?id=61578550865354" target="_blank" rel="noreferrer">Facebook ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
       </div>
       <div class="footer-bottom"><span>© 2026 KCJ. Mọi quyền được bảo lưu.</span><span>Thiết kế bằng sự trân trọng dành cho bạn.</span></div>
@@ -104,7 +122,6 @@
         <button class="auth-close" id="auth-close" type="button" aria-label="Đóng cửa sổ tài khoản"><span aria-hidden="true">×</span></button>
         <div class="auth-brand-mark" aria-hidden="true">KCJ<span>.</span></div><p class="eyebrow">CHÀO MỪNG BẠN ĐẾN VỚI KCJ</p>
         <h2 class="auth-title" id="auth-title">Tài khoản của bạn</h2><p class="auth-description" id="auth-description">Đăng nhập hoặc tạo tài khoản để tiếp tục hành trình cùng KCJ.</p>
-        <a class="auth-orders-link" href="/account#orders">Đơn hàng của tôi / Tra cứu mã đơn</a>
         <div class="auth-tabs" role="tablist" aria-label="Đăng nhập hoặc đăng ký"><button class="auth-tab is-active" id="page-login-tab" type="button" role="tab" aria-selected="true" aria-controls="page-login-form" data-auth-view="login">Đăng nhập</button><button class="auth-tab" id="page-register-tab" type="button" role="tab" aria-selected="false" aria-controls="page-register-form" data-auth-view="register">Đăng ký</button></div>
         <form class="auth-form" id="page-login-form" role="tabpanel" aria-labelledby="page-login-tab" novalidate>
           <label class="auth-field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" placeholder="ten@email.com" required /></label>
@@ -156,14 +173,7 @@
   };
 
   const saveCart = () => {
-    const saved = cart.map(item => ({
-      productId: item.productId,
-      size: item.size,
-      quantity: item.quantity,
-      name: item.name,
-      price: item.price,
-      image: item.image,
-    }));
+    const saved = cart.map(item => ({ ...item }));
     try {
       if (saved.length) {
         localStorage.setItem(CART_KEY, JSON.stringify(saved));
@@ -186,6 +196,28 @@
     document.querySelector("#cart-count").textContent = quantity;
     document.querySelector("#cart-panel-count").textContent = `(${quantity})`;
     document.querySelector("#cart-subtotal").textContent = formatPrice(subtotal);
+    const miniList = document.querySelector("#mini-cart-items");
+    const recentEntries = entries.slice(-3).reverse();
+    if (!recentEntries.length) {
+      miniList.innerHTML = '<p class="mini-cart-empty">Giỏ hàng đang trống.</p>';
+    } else {
+      miniList.replaceChildren(...recentEntries.map(item => {
+        const row = document.createElement("article");
+        row.className = "mini-cart-item";
+        const image = document.createElement("img");
+        image.src = item.image || "";
+        image.alt = "";
+        image.loading = "lazy";
+        const details = document.createElement("div");
+        const name = document.createElement("strong");
+        name.textContent = item.name || "Sản phẩm KCJ";
+        const description = document.createElement("span");
+        description.textContent = `${item.quantity} × ${Number.isFinite(item.price) ? formatPrice(item.price) : "—"} · Size ${item.size}`;
+        details.append(name, description);
+        row.append(image, details);
+        return row;
+      }));
+    }
     const list = document.querySelector("#cart-items");
     const checkoutLink = document.querySelector("#checkout-link");
     checkoutLink.classList.toggle("is-disabled", quantity === 0);
@@ -311,11 +343,23 @@
     const user = session();
     const label = document.querySelector("#account-label");
     label.textContent = user ? user.name.split(" ")[0] : "Tài khoản";
-    document.querySelector("#admin-nav-link").hidden = user?.role !== "ADMIN";
-    document.querySelector("#account-trigger").setAttribute(
-      "aria-label",
-      user ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký"
-    );
+    const accountTrigger = document.querySelector("#account-trigger");
+    const accountMenu = document.querySelector("#account-menu");
+    const accountAvatar = accountTrigger.querySelector(".account-avatar-image");
+    const accountIcon = accountTrigger.querySelector("svg");
+    const signedIn = Boolean(user);
+    accountTrigger.setAttribute("aria-label", user ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký");
+    accountAvatar.hidden = !user?.avatar;
+    if (user?.avatar) accountAvatar.src = user.avatar;
+    else accountAvatar.removeAttribute("src");
+    if (user?.avatar) accountIcon.setAttribute("hidden", "");
+    else accountIcon.removeAttribute("hidden");
+    accountTrigger.setAttribute("aria-expanded", "false");
+    accountTrigger.dataset.signedIn = String(signedIn);
+    accountMenu.inert = true;
+    accountMenu.classList.remove("is-open");
+    accountMenu.querySelector("#account-admin-link").hidden = user?.role !== "ADMIN";
+    accountMenu.querySelector("#account-signout").hidden = !signedIn;
   };
   const dashboard = document.querySelector("#dashboard-content");
   let orderRequestId = 0;
@@ -431,16 +475,79 @@
     const query = document.querySelector("#site-search").value.trim();
     window.location.href = `shop.html${query ? `?q=${encodeURIComponent(query)}` : ""}`;
   });
-  cartTrigger.addEventListener("click", openCart);
+  const cartMenu = document.querySelector("#mini-cart-preview");
+  const setCartMenuOpen = open => {
+    cartMenu.classList.toggle("is-open", open);
+    cartMenu.inert = !open;
+    cartTrigger.setAttribute("aria-expanded", String(open));
+  };
+  cartTrigger.parentElement.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") setCartMenuOpen(true);
+  });
+  cartTrigger.parentElement.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse" && !cartMenu.contains(document.activeElement)) setCartMenuOpen(false);
+  });
+  cartTrigger.parentElement.addEventListener("focusin", () => setCartMenuOpen(true));
+  cartTrigger.parentElement.addEventListener("focusout", event => {
+    if (!cartTrigger.parentElement.contains(event.relatedTarget)) setCartMenuOpen(false);
+  });
+  document.addEventListener("click", event => {
+    if (!cartTrigger.parentElement.contains(event.target)) setCartMenuOpen(false);
+  });
   document.querySelector("#cart-close").addEventListener("click", () => closeCart());
   cartBackdrop.addEventListener("click", () => closeCart());
-  document.querySelector("#account-trigger").addEventListener("click", event => {
-    if (session()) {
-      window.location.href = "/account";
+  const accountTrigger = document.querySelector("#account-trigger");
+  const accountMenu = document.querySelector("#account-menu");
+  const setAccountMenuOpen = open => {
+    const isOpen = open && Boolean(session());
+    accountMenu.classList.toggle("is-open", isOpen);
+    accountMenu.inert = !isOpen;
+    accountTrigger.setAttribute("aria-expanded", String(isOpen));
+  };
+  accountTrigger.addEventListener("click", event => {
+    if (!session()) {
+      authReturnFocus = event.currentTarget;
+      openAuth();
       return;
     }
-    authReturnFocus = event.currentTarget;
-    openAuth();
+    setAccountMenuOpen(accountTrigger.getAttribute("aria-expanded") !== "true");
+  });
+  accountTrigger.parentElement.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") setAccountMenuOpen(true);
+  });
+  accountTrigger.parentElement.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse" && !accountMenu.contains(document.activeElement)) {
+      setAccountMenuOpen(false);
+    }
+  });
+  accountTrigger.parentElement.addEventListener("focusin", () => setAccountMenuOpen(true));
+  accountTrigger.parentElement.addEventListener("focusout", event => {
+    if (!accountTrigger.parentElement.contains(event.relatedTarget)) setAccountMenuOpen(false);
+  });
+  accountMenu.addEventListener("click", event => {
+    const signOut = event.target.closest("#account-signout");
+    if (!signOut) {
+      if (event.target.closest("a")) setAccountMenuOpen(false);
+      return;
+    }
+    signOut.disabled = true;
+    fetch("/api/auth/logout", { method: "POST" })
+      .then(response => {
+        if (!response.ok) throw new Error("Server không thể kết thúc phiên.");
+        authenticatedUser = null;
+        refreshAccount();
+        renderDashboard();
+      })
+      .catch(error => {
+        console.error("Không thể đăng xuất:", error);
+        showToast("Không thể kết thúc phiên tài khoản.");
+      })
+      .finally(() => {
+        signOut.disabled = false;
+      });
+  });
+  document.addEventListener("click", event => {
+    if (!accountTrigger.parentElement.contains(event.target)) setAccountMenuOpen(false);
   });
   document.querySelectorAll("[data-open-auth]").forEach(button => {
     button.addEventListener("click", event => {
@@ -485,7 +592,13 @@
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
-      if (authModal && !authModal.hidden) closeAuth();
+      if (accountTrigger.getAttribute("aria-expanded") === "true") {
+        setAccountMenuOpen(false);
+        accountTrigger.focus();
+      } else if (cartTrigger.getAttribute("aria-expanded") === "true") {
+        setCartMenuOpen(false);
+        cartTrigger.focus();
+      } else if (authModal && !authModal.hidden) closeAuth();
       else if (cartPanel.classList.contains("is-open")) closeCart();
     }
   });
@@ -510,7 +623,7 @@
       refreshAccount();
       renderDashboard();
       message.textContent = "Đăng nhập thành công.";
-      if (authenticatedUser.role === "ADMIN") window.location.assign("/account?tab=admin");
+      if (authenticatedUser.role === "ADMIN") window.location.assign("/tai-khoan/quan-tri");
       else window.setTimeout(closeAuth, 650);
     } catch (error) {
       message.textContent = error instanceof Error ? error.message : "Không thể đăng nhập.";
@@ -549,7 +662,7 @@
       refreshAccount();
       renderDashboard();
       message.textContent = "Tạo tài khoản thành công.";
-      window.setTimeout(() => window.location.assign("/account"), 650);
+      window.setTimeout(() => window.location.assign("/tai-khoan/ho-so"), 650);
     } catch (error) {
       message.textContent = error instanceof Error ? error.message : "Không thể tạo tài khoản.";
     } finally {
@@ -628,7 +741,7 @@
   });
   cart = readCart();
   updateCart();
-  fetch("/api/auth/session")
+  const refreshSession = () => fetch("/api/auth/session", { cache: "no-store" })
     .then(response => {
       if (!response.ok) throw new Error(`Session request failed with status ${response.status}`);
       return response.json();
@@ -637,19 +750,32 @@
       authenticatedUser = result.user;
       refreshAccount();
       renderDashboard();
-    })
-    .catch(error => {
-      console.error("Không thể xác minh phiên tài khoản:", error);
-      authenticatedUser = null;
-      refreshAccount();
-      renderDashboard();
     });
+  refreshSession().catch(error => {
+    console.error("Không thể xác minh phiên tài khoản:", error);
+    authenticatedUser = null;
+    refreshAccount();
+    renderDashboard();
+  });
   window.addEventListener("storage", event => {
     if (event.key === CART_KEY) {
       cart = readCart();
       updateCart();
     }
+    if (event.key === "kcj-account-profile-updated") {
+      refreshSession().catch(error => {
+        console.error("Không thể đồng bộ ảnh đại diện tài khoản:", error);
+      });
+    }
   });
 
-  window.KCJSite = { addToCart, showToast, updateCart };
+  window.KCJSite = {
+    addToCart,
+    showToast,
+    updateCart,
+    setCart: items => {
+      cart = items;
+      updateCart();
+    },
+  };
 })();

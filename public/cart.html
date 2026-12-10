@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Xem và quản lý sản phẩm trong giỏ hàng KCJ." />
+    <meta name="theme-color" content="#EAE7D6" />
+    <title>Giỏ hàng — KCJ</title>
+    <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("kcj-theme")==="dark")}catch(error){console.error("Không thể tải giao diện đã lưu:",error)}</script>
+    <link rel="stylesheet" href="style.css" />
+    <script src="page-common.js" defer></script>
+    <script src="navigation.js" defer></script>
+    <script src="cart-page.js" defer></script>
+  </head>
+  <body data-page="cart">
+    <div id="site-announcement"></div>
+    <header id="site-header"></header>
+    <main class="cart-page page-main">
+      <a class="cart-page-back" href="shop.html">← Tiếp tục mua sắm</a>
+      <div class="cart-page-heading">
+        <p class="eyebrow">KCJ · YOUR PICKS</p>
+        <h1>Giỏ hàng <span id="cart-page-count">(0)</span></h1>
+      </div>
+      <div class="cart-page-layout">
+        <section class="cart-page-list" id="cart-page-items" aria-label="Sản phẩm trong giỏ hàng"></section>
+        <aside class="cart-page-summary">
+          <h2>Tóm tắt đơn hàng</h2>
+          <div class="cart-page-summary-line"><span>Số lượng sản phẩm</span><strong id="cart-page-quantity">0</strong></div>
+          <div class="cart-page-summary-line"><span>Tạm tính</span><strong id="cart-page-subtotal">0₫</strong></div>
+          <p>Phí giao hàng sẽ được tính ở bước tiếp theo.</p>
+          <a class="checkout-button cart-page-checkout is-disabled" id="cart-page-checkout" href="index.html?checkout=1" aria-disabled="true">Tiến hành đặt hàng</a>
+          <a class="cart-page-continue" href="shop.html">Tiếp tục mua sắm</a>
+        </aside>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+  </body>
+</html>

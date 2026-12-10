@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { ChangeEvent, FormEvent, ReactNode, useEffect, useState } from "react";
 import "./account.css";
 import "../admin/admin.css";
@@ -62,6 +63,8 @@ async function readResponse(response: Response) {
 }
 
 export default function AccountClient({ adminPanel }: { adminPanel: ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
   const [trackedOrder, setTrackedOrder] = useState<Order | null>(null);
@@ -76,6 +79,7 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
   const [addressForm, setAddressForm] = useState(emptyAddress);
   const [editingAddressId, setEditingAddressId] = useState<string | null>(null);
   const [passwordForm, setPasswordForm] = useState({ currentPassword: "", newPassword: "", confirmPassword: "" });
+  const isOrdersPage = pathname === "/don-hang" || pathname === "/tai-khoan/don-hang" || activeTab === "orders";
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("kcj-theme") === "dark" ? "dark" : "light";
@@ -86,7 +90,19 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
 
   useEffect(() => {
     const syncTabFromHash = () => {
-      const requestedTab = window.location.hash.slice(1) || new URLSearchParams(window.location.search).get("tab") || "";
+      const pathSections: Record<string, string> = {
+        "/tai-khoan": "profile",
+        "/tai-khoan/ho-so": "profile",
+        "/tai-khoan/dia-chi": "addresses",
+        "/tai-khoan/bao-mat": "security",
+        "/tai-khoan/cai-dat": "settings",
+        "/tai-khoan/don-hang": "orders",
+        "/tai-khoan/quan-tri": "admin",
+        "/don-hang": "orders",
+      };
+      const requestedTab = pathSections[window.location.pathname] ||
+        window.location.hash.slice(1) ||
+        new URLSearchParams(window.location.search).get("tab") || "";
       if (["profile", "addresses", "orders", "security", "settings", "admin"].includes(requestedTab)) {
         setActiveTab(requestedTab);
       }
@@ -98,7 +114,7 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
       window.removeEventListener("hashchange", syncTabFromHash);
       window.removeEventListener("popstate", syncTabFromHash);
     };
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (activeTab !== "orders") return;
@@ -141,8 +157,11 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
       ]);
       setProfile(profileData as Profile);
       setOrders(orderData as Order[]);
-      if ((profileData as Profile).role !== "ADMIN" && new URLSearchParams(window.location.search).get("tab") === "admin") {
+      if ((profileData as Profile).role !== "ADMIN" &&
+        (window.location.pathname === "/tai-khoan/quan-tri" ||
+          new URLSearchParams(window.location.search).get("tab") === "admin")) {
         setActiveTab("profile");
+        router.replace("/tai-khoan/ho-so");
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không thể tải thông tin tài khoản.");
@@ -190,6 +209,11 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
         }),
       }));
       setProfile(current => current ? { ...current, ...(result as { user: Partial<Profile> }).user } : current);
+      try {
+        window.localStorage.setItem("kcj-account-profile-updated", String(Date.now()));
+      } catch (cause) {
+        console.error("Không thể thông báo cập nhật ảnh đại diện sang các trang khác:", cause);
+      }
       setMessage("Đã lưu hồ sơ cá nhân.");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Không thể lưu hồ sơ.");
@@ -312,11 +336,17 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
 
   function selectTab(tab: string) {
     setActiveTab(tab);
-    const url = new URL(window.location.href);
-    url.hash = "";
-    url.searchParams.set("tab", tab);
-    if (tab !== "admin") url.searchParams.delete("section");
-    window.history.replaceState(null, "", url);
+    const destinations: Record<string, string> = {
+      profile: "/tai-khoan/ho-so",
+      addresses: "/tai-khoan/dia-chi",
+      security: "/tai-khoan/bao-mat",
+      settings: "/tai-khoan/cai-dat",
+      orders: "/don-hang",
+      admin: "/tai-khoan/quan-tri",
+    };
+    const section = tab === "admin" ? new URLSearchParams(window.location.search).get("section") : null;
+    const query = section ? `?section=${encodeURIComponent(section)}` : "";
+    router.push(`${destinations[tab]}${query}`);
   }
 
   if (!profile && !error) return <main className="account-page"><p>Đang tải tài khoản…</p></main>;
@@ -341,17 +371,16 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
           <button type="button" className="account-link-button" onClick={() => void logout()}>{t("Đăng xuất", "Sign out")}</button>
         </div>
       </header>
-      <div className="account-layout">
-        <aside className="account-sidebar">
+      <div className={`account-layout${isOrdersPage ? " account-orders-layout" : ""}`}>
+        {!isOrdersPage && <aside className="account-sidebar">
           <p className="account-eyebrow">{t("TÀI KHOẢN CỦA BẠN", "YOUR ACCOUNT")}</p>
           <h1>{t("Xin chào,", "Hello,")}<br /><em>{profile.fullName.split(" ")[0]}</em></h1>
           <nav aria-label="Khu vực tài khoản">
             {[
               ["profile", t("Hồ sơ cá nhân", "Profile")],
               ["addresses", t("Địa chỉ giao hàng", "Shipping addresses")],
-              ["orders", t("Lịch sử đơn hàng", "Order history")],
               ["security", t("Mật khẩu & bảo mật", "Password & security")],
-              ["settings", t("Cài đặt", "Settings")],
+              ["orders", t("Lịch sử đơn hàng", "Order history")],
               ...(profile.role === "ADMIN" && adminPanel ? [["admin", "Quản trị hệ thống"]] : []),
             ].map(([id, label]) => (
               <button key={id} type="button" className={activeTab === id ? "is-active" : ""} onClick={() => selectTab(id)}>
@@ -359,7 +388,7 @@ export default function AccountClient({ adminPanel }: { adminPanel: ReactNode })
               </button>
             ))}
           </nav>
-        </aside>
+        </aside>}
         <section className="account-content">
           {message && <p className="account-alert account-success" role="status">{message}</p>}
           {error && <p className="account-alert account-error" role="alert">{error}</p>}

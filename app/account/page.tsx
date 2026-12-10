@@ -1,10 +1,7 @@
-import AccountClient from "./AccountClient";
-import AdminAccountPanel from "./AdminAccountPanel";
-import { getAdminUser } from "../../lib/auth";
+import AccountPageContent from "./AccountPageContent";
 
 export const metadata = { title: "Tài khoản của tôi — KCJ Store" };
 
-export default async function AccountPage() {
-  const admin = await getAdminUser();
-  return <AccountClient adminPanel={admin ? <AdminAccountPanel /> : null} />;
+export default function AccountPage() {
+  return <AccountPageContent />;
 }

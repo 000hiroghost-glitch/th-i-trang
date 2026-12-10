@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
         </form>
         {message && <p className="account-alert account-success" role="status">{message}</p>}
         {error && <p className="account-alert account-error" role="alert">{error}</p>}
-        <p><Link href="/account">Quay lại tài khoản</Link></p>
+        <p><Link href="/tai-khoan/ho-so">Quay lại tài khoản</Link></p>
       </section>
     </main>
   );
