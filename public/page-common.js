@@ -3,7 +3,7 @@
 (() => {
   const CART_KEY = "kcj-cart-v1";
   const currency = new Intl.NumberFormat("vi-VN");
-  const pageName = document.body.dataset.page || "";
+  const pageName = document.body.dataset.page || document.querySelector("[data-page]")?.dataset.page || "";
   let cart = [];
   let authenticatedUser = null;
   const readAuthResponse = async (response, action) => {
@@ -48,7 +48,7 @@
     '<div class="announcement-bar">Miễn phí giao hàng cho đơn từ 699.000₫ <span aria-hidden="true">✦</span> Đổi trả dễ dàng trong 7 ngày</div>';
   document.querySelector("#site-header").innerHTML = `
     <div class="site-header">
-      <a class="brand" href="index.html" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
+      <a class="brand" href="/" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
       <div class="header-actions">
         <div class="account-menu-container">
           <a class="account-trigger" id="account-trigger" href="/tai-khoan/ho-so" aria-label="Đi tới hồ sơ cá nhân" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
@@ -80,10 +80,10 @@
       </div>
     </div>
     <nav class="primary-nav" aria-label="Điều hướng chính">
-      <a href="index.html" data-nav-page="home">Trang chủ</a>
-      <a href="shop.html" data-nav-page="shop">Cửa hàng</a>
-      <a href="about.html" data-nav-page="about">Giới thiệu & Chính sách</a>
-      <a href="contact.html" data-nav-page="contact">Liên hệ</a>
+      <a href="/" data-nav-page="home">Trang chủ</a>
+      <a href="/shop.html" data-nav-page="shop">Cửa hàng</a>
+      <a href="/about" data-nav-page="about">Giới thiệu & Chính sách</a>
+      <a href="/contact" data-nav-page="contact">Liên hệ</a>
     </nav>
     <div class="site-search-row">
       <form class="search-form" id="site-search-form" role="search">
@@ -100,10 +100,10 @@
   document.querySelector("#site-footer").innerHTML = `
     <footer class="site-footer">
       <div class="footer-main">
-        <div class="footer-brand"><a class="brand brand-footer" href="index.html">KCJ<span>.</span></a><p>Mặc điều bạn yêu.<br />Minimalist Streetwear, dành cho nhịp sống của bạn.</p></div>
+        <div class="footer-brand"><a class="brand brand-footer" href="/">KCJ<span>.</span></a><p>Mặc điều bạn yêu.<br />Minimalist Streetwear, dành cho nhịp sống của bạn.</p></div>
         <div class="footer-column"><h2>Liên hệ</h2><a href="mailto:000hiroghost@gmail.com">000hiroghost@gmail.com</a><a href="tel:+84929332399">0929 332 399</a></div>
-        <div class="footer-column"><h2>Ghé thăm</h2><a href="contact.html">135 Nguyễn Huệ, Quận 1</a><span>TP. Hồ Chí Minh, Việt Nam</span><span>Thứ 2 – Thứ 7, 9:00 – 18:00</span></div>
-        <div class="footer-column"><h2>Khám phá</h2><a href="index.html">Trang chủ</a><a href="shop.html">Cửa hàng</a><a href="about.html">Giới thiệu & Chính sách</a><a href="contact.html">Liên hệ</a><a href="/tai-khoan/ho-so">Tài khoản của tôi</a></div>
+        <div class="footer-column"><h2>Ghé thăm</h2><a href="/contact">135 Nguyễn Huệ, Quận 1</a><span>TP. Hồ Chí Minh, Việt Nam</span><span>Thứ 2 – Thứ 7, 9:00 – 18:00</span></div>
+        <div class="footer-column"><h2>Khám phá</h2><a href="/">Trang chủ</a><a href="/shop.html">Cửa hàng</a><a href="/about">Giới thiệu & Chính sách</a><a href="/contact">Liên hệ</a><a href="/tai-khoan/ho-so">Tài khoản của tôi</a></div>
         <div class="footer-column"><h2>Theo dõi KCJ</h2><a href="https://www.facebook.com/profile.php?id=61578550865354" target="_blank" rel="noreferrer">Facebook ↗</a><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
       </div>
       <div class="footer-bottom"><span>© 2026 KCJ. Mọi quyền được bảo lưu.</span><span>Thiết kế bằng sự trân trọng dành cho bạn.</span></div>
@@ -115,7 +115,7 @@
     <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" aria-hidden="true" inert>
       <div class="cart-panel-header"><div><p class="eyebrow">KCJ · YOUR PICKS</p><h2 id="cart-title">Giỏ hàng <span id="cart-panel-count">(0)</span></h2></div><button class="cart-close" id="cart-close" type="button" aria-label="Đóng giỏ hàng"><span aria-hidden="true">×</span></button></div>
       <div class="cart-items" id="cart-items"></div>
-      <div class="cart-summary"><div class="cart-subtotal"><span>Tạm tính</span><strong id="cart-subtotal">0₫</strong></div><p>Thông tin đặt hàng sẽ tiếp tục tại trang chủ.</p><a class="checkout-button cart-checkout-link" id="checkout-link" href="index.html?checkout=1">Tiến hành đặt hàng</a></div>
+      <div class="cart-summary"><div class="cart-subtotal"><span>Tạm tính</span><strong id="cart-subtotal">0₫</strong></div><p>Thông tin đặt hàng sẽ tiếp tục tại trang chủ.</p><a class="checkout-button cart-checkout-link" id="checkout-link" href="/?checkout=1">Tiến hành đặt hàng</a></div>
     </aside>
     <div class="auth-backdrop" id="auth-modal" hidden>
       <section class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" aria-describedby="auth-description">
