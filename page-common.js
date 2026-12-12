@@ -55,10 +55,10 @@
         <input id="site-search" name="q" type="search" placeholder="Tìm chiếc áo bạn yêu..." autocomplete="off" />
       </form>
       <div class="header-actions">
-        <button class="account-trigger" id="account-trigger" type="button" aria-label="Mở đăng nhập hoặc đăng ký">
+        <a class="account-trigger" id="account-trigger" href="/tai-khoan/ho-so" aria-label="Đi tới hồ sơ cá nhân">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>
           <span class="account-label" id="account-label">Tài khoản</span>
-        </button>
+        </a>
         <a class="header-orders-link" href="/account#orders">Đơn hàng của tôi</a>
         <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Mở giỏ hàng" aria-controls="cart-panel" aria-expanded="false">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
@@ -314,7 +314,7 @@
     label.textContent = user ? user.name.split(" ")[0] : "Tài khoản";
     document.querySelector("#account-trigger").setAttribute(
       "aria-label",
-      user ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký"
+      user ? `Đi tới hồ sơ cá nhân của ${user.name}` : "Đi tới hồ sơ cá nhân"
     );
   };
   const dashboard = document.querySelector("#dashboard-content");
@@ -434,14 +434,6 @@
   cartTrigger.addEventListener("click", openCart);
   document.querySelector("#cart-close").addEventListener("click", () => closeCart());
   cartBackdrop.addEventListener("click", () => closeCart());
-  document.querySelector("#account-trigger").addEventListener("click", event => {
-    if (session()) {
-      window.location.href = "/account";
-      return;
-    }
-    authReturnFocus = event.currentTarget;
-    openAuth();
-  });
   document.querySelectorAll("[data-open-auth]").forEach(button => {
     button.addEventListener("click", event => {
       authReturnFocus = event.currentTarget;

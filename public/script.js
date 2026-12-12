@@ -15,6 +15,8 @@ const heroImage = document.querySelector("#hero-image");
 const heroImageTag = document.querySelector("#hero-image-tag");
 const heroIndex = document.querySelector("#hero-index");
 const heroBannerControls = document.querySelector("#hero-banner-controls");
+const heroBannerPrev = document.querySelector("#hero-banner-prev");
+const heroBannerNext = document.querySelector("#hero-banner-next");
 const homePromotions = document.querySelector("#home-promotions");
 const homePromotionGrid = document.querySelector("#home-promotion-grid");
 const cartTrigger = document.querySelector("#cart-trigger");
@@ -133,9 +135,25 @@ let checkoutAddresses = [];
 let selectedShippingAddressId = null;
 let appliedCoupon = null;
 let authenticatedUser = null;
-let homeBanners = [];
+const defaultHomeBanner = {
+  title: "Mặc điều bạn yêu.",
+  imageDescription: "Người phụ nữ mặc áo khoác đỏ trong bộ ảnh mùa mới",
+  image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=90",
+  preserveCopy: true,
+};
+const blackFridayPlaceholder = {
+  eyebrow: "BLACK FRIDAY",
+  title: "Black Friday",
+  description: "Ưu đãi đặc biệt cho mùa mua sắm. Khám phá ngay bộ sưu tập.",
+  link: "shop.html",
+  linkText: "Khám phá ưu đãi",
+  imageTag: "SALE",
+  isPlaceholder: true,
+};
+let homeBanners = [defaultHomeBanner, blackFridayPlaceholder];
 let activeBannerIndex = 0;
 let bannerRotationTimer;
+let bannerTransitionTimeout;
 
 const refreshHomeAccount = user => {
   const label = document.querySelector(".account-label");
@@ -157,7 +175,7 @@ const refreshHomeAccount = user => {
   accountMenu.querySelector("#account-signout").hidden = !user;
   accountTrigger.setAttribute(
     "aria-label",
-    user?.name ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký"
+    user?.name ? `Đi tới hồ sơ cá nhân của ${user.name}` : "Đi tới hồ sơ cá nhân"
   );
   accountTrigger.setAttribute("aria-expanded", "false");
 };
@@ -465,40 +483,68 @@ const loadHomeProducts = async () => {
   }
 };
 
+const startHomeBannerRotation = () => {
+  window.clearInterval(bannerRotationTimer);
+  if (homeBanners.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  bannerRotationTimer = window.setInterval(() => showHomeBanner(activeBannerIndex + 1), 5000);
+};
+
 const renderHomeBanners = () => {
   const banner = homeBanners[activeBannerIndex];
   if (!banner) return;
 
-  heroEyebrow.textContent = banner.eyebrow || "KCJ · ƯU ĐÃI MỚI";
-  heroTitle.textContent = banner.title;
-  heroDescription.textContent = banner.description || "";
-  heroDescription.hidden = !banner.description;
-  heroLink.href = banner.link || "shop.html";
-  heroLink.textContent = banner.linkText || "Khám phá ngay";
-  heroLink.target = banner.link?.startsWith("https://") ? "_blank" : "";
-  heroLink.rel = heroLink.target ? "noreferrer" : "";
-  heroNote.textContent = banner.couponCode
-    ? `Mã ưu đãi: ${banner.couponCode}`
-    : banner.eyebrow || "Thiết kế cho nhịp sống của bạn";
-  heroImage.style.backgroundImage = `url("${banner.image}")`;
-  heroImage.setAttribute("aria-label", banner.title);
-  heroImageTag.textContent = banner.eyebrow || "KCJ · SALE";
-  heroIndex.textContent = `${String(activeBannerIndex + 1).padStart(2, "0")} / ${String(homeBanners.length).padStart(2, "0")}`;
+  window.clearTimeout(bannerTransitionTimeout);
+  heroImage.classList.add("is-transitioning");
+  bannerTransitionTimeout = window.setTimeout(() => {
+    if (!banner.preserveCopy) {
+      heroEyebrow.textContent = banner.eyebrow || "KCJ · ƯU ĐÃI MỚI";
+      heroTitle.textContent = banner.title;
+      heroDescription.textContent = banner.description || "";
+      heroDescription.hidden = !banner.description;
+      heroLink.href = banner.link || "shop.html";
+      heroLink.textContent = banner.linkText || "Khám phá ngay";
+      heroLink.target = banner.link?.startsWith("https://") ? "_blank" : "";
+      heroLink.rel = heroLink.target ? "noreferrer" : "";
+      heroNote.textContent = banner.couponCode
+        ? `Mã ưu đãi: ${banner.couponCode}`
+        : banner.eyebrow || "Thiết kế cho nhịp sống của bạn";
+      heroImageTag.textContent = banner.imageTag || banner.eyebrow || "KCJ · SALE";
+    }
 
-  heroBannerControls.hidden = homeBanners.length < 2;
-  heroBannerControls.replaceChildren(...homeBanners.map((item, index) => {
-    const button = document.createElement("button");
-    button.className = "hero-banner-dot";
-    button.type = "button";
-    button.setAttribute("aria-label", `Hiển thị banner ${index + 1}: ${item.title}`);
-    button.setAttribute("aria-current", String(index === activeBannerIndex));
-    button.addEventListener("click", () => {
-      activeBannerIndex = index;
-      renderHomeBanners();
-    });
-    return button;
-  }));
+    heroImage.classList.toggle("is-black-friday", Boolean(banner.isPlaceholder));
+    if (banner.isPlaceholder) {
+      heroImage.style.removeProperty("background-image");
+    } else {
+      heroImage.style.backgroundImage = `url("${banner.image}")`;
+    }
+    heroImage.setAttribute("aria-label", banner.imageDescription || banner.title);
+    heroIndex.textContent = `${String(activeBannerIndex + 1).padStart(2, "0")} / ${String(homeBanners.length).padStart(2, "0")}`;
+
+    heroBannerControls.hidden = homeBanners.length < 2;
+    heroBannerPrev.hidden = homeBanners.length < 2;
+    heroBannerNext.hidden = homeBanners.length < 2;
+    heroBannerControls.replaceChildren(...homeBanners.map((item, index) => {
+      const button = document.createElement("button");
+      button.className = "hero-banner-dot";
+      button.type = "button";
+      button.setAttribute("aria-label", `Hiển thị banner ${index + 1}: ${item.title}`);
+      button.setAttribute("aria-current", String(index === activeBannerIndex));
+      button.addEventListener("click", () => showHomeBanner(index));
+      return button;
+    }));
+    heroImage.classList.remove("is-transitioning");
+  }, 160);
 };
+
+const showHomeBanner = index => {
+  if (!homeBanners.length) return;
+  activeBannerIndex = (index + homeBanners.length) % homeBanners.length;
+  renderHomeBanners();
+  startHomeBannerRotation();
+};
+
+heroBannerPrev.addEventListener("click", () => showHomeBanner(activeBannerIndex - 1));
+heroBannerNext.addEventListener("click", () => showHomeBanner(activeBannerIndex + 1));
 
 const renderHomePromotions = () => {
   const promotions = homeBanners.filter(banner => banner.couponCode);
@@ -539,17 +585,12 @@ const loadHomeBanners = async () => {
     if (!response.ok) throw new Error(`Banner request failed with status ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new TypeError("Banners API response must be an array.");
-    homeBanners = data;
+    homeBanners = data.length ? data : [defaultHomeBanner, blackFridayPlaceholder];
+    if (homeBanners.length === 1) homeBanners.push(blackFridayPlaceholder);
     activeBannerIndex = 0;
-    if (homeBanners.length) renderHomeBanners();
+    renderHomeBanners();
     renderHomePromotions();
-    window.clearInterval(bannerRotationTimer);
-    if (homeBanners.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      bannerRotationTimer = window.setInterval(() => {
-        activeBannerIndex = (activeBannerIndex + 1) % homeBanners.length;
-        renderHomeBanners();
-      }, 6500);
-    }
+    startHomeBannerRotation();
   } catch (error) {
     console.error("Không thể tải banner quảng cáo:", error);
   }
@@ -1254,6 +1295,9 @@ const closeAuthModal = () => {
   }
 };
 
+renderHomeBanners();
+startHomeBannerRotation();
+
 loadHomeProducts().then(() => {
   restoreCart();
   updateCart();
@@ -1447,13 +1491,6 @@ checkoutBackdrop.addEventListener("click", () => closeCheckout());
 orderClose.addEventListener("click", closeOrderSummary);
 orderContinueButton.addEventListener("click", closeOrderSummary);
 orderBackdrop.addEventListener("click", closeOrderSummary);
-accountTrigger.addEventListener("click", () => {
-  if (!authenticatedUser) {
-    openAuthModal("login");
-    return;
-  }
-  setHomeAccountMenuOpen(accountTrigger.getAttribute("aria-expanded") !== "true");
-});
 accountTrigger.parentElement.addEventListener("pointerenter", event => {
   if (event.pointerType === "mouse") setHomeAccountMenuOpen(true);
 });

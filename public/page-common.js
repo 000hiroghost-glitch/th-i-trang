@@ -51,11 +51,11 @@
       <a class="brand" href="index.html" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
       <div class="header-actions">
         <div class="account-menu-container">
-          <button class="account-trigger" id="account-trigger" type="button" aria-label="Mở đăng nhập hoặc đăng ký" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
+          <a class="account-trigger" id="account-trigger" href="/tai-khoan/ho-so" aria-label="Đi tới hồ sơ cá nhân" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"></path></svg>
             <img class="account-avatar-image" alt="" hidden />
             <span class="account-label" id="account-label">Tài khoản</span>
-          </button>
+          </a>
           <nav class="account-dropdown" id="account-menu" aria-label="Cài đặt tài khoản" inert>
             <a href="/tai-khoan/ho-so">Hồ sơ cá nhân</a>
             <a href="/tai-khoan/dia-chi">Địa chỉ giao hàng</a>
@@ -348,7 +348,7 @@
     const accountAvatar = accountTrigger.querySelector(".account-avatar-image");
     const accountIcon = accountTrigger.querySelector("svg");
     const signedIn = Boolean(user);
-    accountTrigger.setAttribute("aria-label", user ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký");
+    accountTrigger.setAttribute("aria-label", user ? `Đi tới hồ sơ cá nhân của ${user.name}` : "Đi tới hồ sơ cá nhân");
     accountAvatar.hidden = !user?.avatar;
     if (user?.avatar) accountAvatar.src = user.avatar;
     else accountAvatar.removeAttribute("src");
@@ -504,14 +504,6 @@
     accountMenu.inert = !isOpen;
     accountTrigger.setAttribute("aria-expanded", String(isOpen));
   };
-  accountTrigger.addEventListener("click", event => {
-    if (!session()) {
-      authReturnFocus = event.currentTarget;
-      openAuth();
-      return;
-    }
-    setAccountMenuOpen(accountTrigger.getAttribute("aria-expanded") !== "true");
-  });
   accountTrigger.parentElement.addEventListener("pointerenter", event => {
     if (event.pointerType === "mouse") setAccountMenuOpen(true);
   });

@@ -1,14 +1,25 @@
 .account-page {
-  --kcj-primary: #5d7b6f;
-  --kcj-secondary: #a4c3a2;
-  --kcj-secondary-soft: #b0d4bb;
-  --kcj-background: #eae7d6;
-  --kcj-highlight: #d7f9fa;
+  --kcj-primary: #FF7B00;
+  --kcj-secondary: #FFB347;
+  --kcj-secondary-soft: #FFE0B2;
+  --kcj-background: #F9F9F9;
+  --kcj-highlight: #FFF1DE;
   --account-bg: var(--kcj-background);
-  --account-card: #fff;
-  --account-text: #26332d;
-  --account-muted: #707a73;
-  --account-border: #d9ddcf;
+  --account-card: #FFFFFF;
+  --account-text: #1F1F1F;
+  --account-muted: #6B6B6B;
+  --account-border: #E2E2E2;
+  --account-focus: var(--kcj-primary);
+  --account-primary-hover: #E66F00;
+  --account-status-bg: #F2EEE8;
+  --account-status-text: #745237;
+  --account-cancelled-bg: #F8E7E5;
+  --account-cancelled-text: #9B3028;
+  --account-metric-card: #FFFFFF;
+  --account-metric-value: var(--account-text);
+  --account-metric-label: var(--account-muted);
+  --account-metric-icon-bg: #FFF1DE;
+  --account-metric-warning: #D93025;
   min-height: 100vh;
   background: var(--account-bg);
   color: var(--account-text);
@@ -16,11 +27,19 @@
 }
 
 :root.dark .account-page {
-  --account-bg: #181817;
-  --account-card: #242321;
-  --account-text: #f4f0e9;
-  --account-muted: #b8afa3;
-  --account-border: #403d38;
+  --account-bg: #121212;
+  --account-card: #1E1E1E;
+  --account-text: #F5F5F5;
+  --account-muted: #BDBDBD;
+  --account-border: #444444;
+  --account-status-bg: #2D2D2D;
+  --account-status-text: #E5B8A0;
+  --account-cancelled-bg: #3A2222;
+  --account-cancelled-text: #FFB3AA;
+  --account-metric-card: #2D2D2D;
+  --account-metric-value: #FFFFFF;
+  --account-metric-label: #BDBDBD;
+  --account-metric-icon-bg: rgb(255 123 0 / 14%);
 }
 
 .account-header {
@@ -40,6 +59,10 @@
   display: flex;
   align-items: center;
   gap: 14px;
+}
+
+.account-header > div > span {
+  color: var(--kcj-primary);
 }
 
 .account-brand {
@@ -197,7 +220,15 @@
 
 .account-primary:not(:disabled):hover {
   transform: translateY(-1px);
-  background: #496458;
+  background: var(--account-primary-hover);
+}
+
+.account-form input:not([type="checkbox"]):focus,
+.account-form select:focus,
+.account-setting-row select:focus,
+.account-order-lookup input:focus {
+  border-color: var(--account-focus);
+  outline-color: var(--account-focus);
 }
 
 .account-primary:disabled {
@@ -330,14 +361,14 @@
 
 .account-order-status {
   padding: 5px 8px;
-  background: #f2eee8;
-  color: #745237;
+  background: var(--account-status-bg);
+  color: var(--account-status-text);
   font-size: 11px;
 }
 
 .account-order-status.status-cancelled {
-  background: #f8e7e5;
-  color: #9b3028;
+  background: var(--account-cancelled-bg);
+  color: var(--account-cancelled-text);
 }
 
 .account-order-sync {
@@ -443,7 +474,7 @@
 .account-order-cancelled {
   padding: 10px 12px;
   border-left: 3px solid #a32929;
-  background: #f8e7e5;
+  background: var(--account-cancelled-bg);
 }
 
 .account-order ul {
@@ -596,10 +627,115 @@
   text-align: left;
 }
 
+.admin-business-metrics {
+  margin-top: 28px;
+}
+
+.admin-business-metrics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.admin-business-metrics-heading h3 {
+  margin: 0;
+  color: var(--account-text);
+  font: 400 21px Georgia, serif;
+}
+
+.admin-business-metrics-heading > span {
+  color: var(--account-muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.admin-business-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.admin-business-metric {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--account-border);
+  background: var(--account-metric-card);
+  color: var(--account-text);
+}
+
+.admin-business-metric-top {
+  display: flex;
+  min-height: 34px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-business-metric-label {
+  color: var(--account-metric-label);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.admin-business-metric-icon {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--account-metric-icon-bg);
+  color: var(--kcj-primary);
+}
+
+.admin-business-metric-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.admin-business-metric-value-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.admin-business-metric-value {
+  color: var(--account-metric-value);
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.admin-business-metric-value.is-warning {
+  color: var(--account-metric-warning);
+}
+
+.admin-business-metric-note {
+  margin: 8px 0 0;
+  color: var(--account-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
 :root.dark .account-admin-body .admin-card,
 :root.dark .account-admin-body .admin-overview-card {
-  background: #242321;
+  background: var(--account-card);
   color: var(--account-text);
+}
+
+@media (max-width: 980px) {
+  .admin-business-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -628,6 +764,10 @@
 }
 
 @media (max-width: 520px) {
+  .admin-business-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
   .account-form {
     grid-template-columns: 1fr;
   }

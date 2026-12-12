@@ -1,13 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap");
+@import url("./public/variables.css");
 
 :root {
-  color-scheme: light;
-  --ink: #20211f;
-  --muted: #777873;
-  --paper: #f8f7f4;
-  --white: #fff;
-  --line: #e9e7e1;
-  --accent: #bc725c;
   --serif: "Playfair Display", Georgia, serif;
   --sans: "DM Sans", "Segoe UI", sans-serif;
 }
@@ -78,7 +72,7 @@ button {
 }
 
 .announcement-bar span {
-  color: #dfa38f;
+  color: var(--color-primary-start);
 }
 
 .site-header {
@@ -276,13 +270,13 @@ button {
 }
 
 .button-dark {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--primary-gradient);
+  color: var(--primary-contrast);
 }
 
 .button-dark:hover {
   transform: translateY(-2px);
-  background: #40423e;
+  background: var(--primary);
 }
 
 .hero-note {
@@ -419,7 +413,7 @@ button {
 }
 
 .product-badge-sale {
-  background: #b9634d;
+  background: var(--primary);
 }
 
 .quick-add {

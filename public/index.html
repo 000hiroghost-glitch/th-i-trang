@@ -26,11 +26,11 @@
       <a class="brand" href="index.html" aria-label="KCJ — Trang chủ">KCJ<span>.</span></a>
       <div class="header-actions">
         <div class="account-menu-container">
-          <button
+          <a
             class="account-trigger"
             id="account-trigger"
-            type="button"
-            aria-label="Mở đăng nhập hoặc đăng ký"
+            href="/tai-khoan/ho-so"
+            aria-label="Đi tới hồ sơ cá nhân"
             aria-haspopup="true"
             aria-expanded="false"
             aria-controls="account-menu"
@@ -41,7 +41,7 @@
             </svg>
             <img class="account-avatar-image" alt="" hidden />
             <span class="account-label" id="account-label">Tài khoản</span>
-          </button>
+          </a>
           <nav class="account-dropdown" id="account-menu" aria-label="Cài đặt tài khoản" inert>
             <a href="/tai-khoan/ho-so">Hồ sơ cá nhân</a>
             <a href="/tai-khoan/dia-chi">Địa chỉ giao hàng</a>
@@ -115,8 +115,10 @@
             <span id="hero-note">Thiết kế cho nhịp sống của bạn</span>
           </div>
         </div>
-        <div class="hero-image" id="hero-image" role="img" aria-label="Phong cách thời trang hiện đại">
+        <div class="hero-image" id="hero-image" role="group" aria-roledescription="slide" aria-label="Phong cách thời trang hiện đại">
           <span class="hero-image-tag" id="hero-image-tag">NEW<br />SEASON</span>
+          <button class="hero-banner-arrow hero-banner-prev" id="hero-banner-prev" type="button" aria-label="Banner trước">‹</button>
+          <button class="hero-banner-arrow hero-banner-next" id="hero-banner-next" type="button" aria-label="Banner tiếp theo">›</button>
         </div>
         <div class="hero-index" id="hero-index" aria-hidden="true">01 / 01</div>
         <nav class="hero-banner-controls" id="hero-banner-controls" aria-label="Chọn banner quảng cáo" hidden></nav>

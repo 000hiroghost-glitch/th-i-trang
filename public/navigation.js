@@ -18,7 +18,8 @@
   const navIcons = ["⌂", "▦", "i", "✉"];
   nav.querySelectorAll("a").forEach((link, index) => {
     link.dataset.icon = navIcons[index] || "•";
-    link.title = link.textContent.trim();
+    link.dataset.tooltip = link.textContent.trim();
+    link.removeAttribute("title");
   });
   sidebar.append(nav);
   document.body.prepend(sidebar);

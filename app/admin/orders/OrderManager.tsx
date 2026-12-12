@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Order = {
+export type AdminOrder = {
   id: string;
   totalAmount: number;
   status: string;
@@ -41,8 +41,17 @@ const paymentLabels: Record<string, string> = {
   INSTALLMENT: "Trả góp",
 };
 
-export default function OrderManager({ initialOrders }: { initialOrders: Order[] }) {
-  const [orders, setOrders] = useState(initialOrders);
+export default function OrderManager({
+  initialOrders,
+  orders: sharedOrders,
+  onOrdersChange,
+}: {
+  initialOrders: AdminOrder[];
+  orders?: AdminOrder[];
+  onOrdersChange?: (orders: AdminOrder[]) => void;
+}) {
+  const [localOrders, setLocalOrders] = useState(initialOrders);
+  const orders = sharedOrders ?? localOrders;
   const [message, setMessage] = useState("");
   const [savingId, setSavingId] = useState<string | null>(null);
 
@@ -57,7 +66,9 @@ export default function OrderManager({ initialOrders }: { initialOrders: Order[]
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Không thể cập nhật đơn hàng.");
-      setOrders(current => current.map(order => order.id === id ? { ...order, status } : order));
+      const updatedOrders = orders.map(order => order.id === id ? { ...order, status } : order);
+      if (onOrdersChange) onOrdersChange(updatedOrders);
+      else setLocalOrders(updatedOrders);
       setMessage("Đã cập nhật trạng thái đơn hàng.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Không thể cập nhật đơn hàng.");

@@ -143,7 +143,7 @@ const refreshHomeAccount = user => {
   label.textContent = user?.name ? user.name.split(" ")[0] : "Tài khoản";
   accountTrigger.setAttribute(
     "aria-label",
-    user?.name ? `Tài khoản ${user.name}` : "Mở đăng nhập hoặc đăng ký"
+    user?.name ? `Đi tới hồ sơ cá nhân của ${user.name}` : "Đi tới hồ sơ cá nhân"
   );
 };
 
@@ -1346,13 +1346,6 @@ checkoutBackdrop.addEventListener("click", () => closeCheckout());
 orderClose.addEventListener("click", closeOrderSummary);
 orderContinueButton.addEventListener("click", closeOrderSummary);
 orderBackdrop.addEventListener("click", closeOrderSummary);
-accountTrigger.addEventListener("click", () => {
-  if (authenticatedUser) {
-    window.location.href = "/account";
-    return;
-  }
-  openAuthModal("login");
-});
 authClose.addEventListener("click", closeAuthModal);
 authModal.addEventListener("click", event => {
   if (event.target === authModal) {

@@ -1,7 +1,6 @@
 import { prisma } from "../../lib/prisma";
 import { getAdminBanners } from "../../lib/banner-repository";
 import ProductManager from "../admin/products/ProductManager";
-import OrderManager from "../admin/orders/OrderManager";
 import UserManager from "../admin/users/UserManager";
 import BannerManager from "../admin/banners/BannerManager";
 import AdminAccountSections from "./AdminAccountSections";
@@ -37,6 +36,10 @@ export default async function AdminAccountPanel() {
       orderCount={orderCount}
       userCount={userCount}
       pendingOrderCount={pendingOrderCount}
+      initialOrders={orders.map(order => ({
+        ...order,
+        createdAt: order.createdAt.toISOString(),
+      }))}
       productsPanel={<ProductManager initialProducts={products} categories={categories} />}
       bannersPanel={<BannerManager initialBanners={banners.map(banner => ({
         ...banner,
@@ -44,10 +47,6 @@ export default async function AdminAccountPanel() {
         endsAt: banner.endsAt?.toISOString() ?? null,
         createdAt: banner.createdAt.toISOString(),
         updatedAt: banner.updatedAt.toISOString(),
-      }))} />}
-      ordersPanel={<OrderManager initialOrders={orders.map(order => ({
-        ...order,
-        createdAt: order.createdAt.toISOString(),
       }))} />}
       usersPanel={<UserManager initialUsers={users.map(user => ({
         ...user,
